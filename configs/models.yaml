@@ -1,0 +1,50 @@
+# Model registry. All target models are accessed through the same OpenAI-compatible
+# relay (RELAY_BASE_URL / RELAY_API_KEY). The judge model can use a separate
+# endpoint via JUDGE_BASE_URL / JUDGE_API_KEY (falls back to RELAY_* if unset).
+
+targets:
+  - alias: gpt-4o-mini
+    model_id: openai/gpt-4o-mini
+    display_name: GPT-4o mini
+    provider: relay
+    max_tokens: 1024
+    temperature: 0.0
+
+  - alias: gemini-2.5-flash
+    model_id: google/gemini-2.5-flash
+    display_name: Gemini 2.5 Flash
+    provider: relay
+    max_tokens: 1024
+    temperature: 0.0
+
+  - alias: deepseek-v3.1
+    model_id: deepseek/deepseek-chat
+    display_name: DeepSeek V3.1
+    provider: relay
+    max_tokens: 1024
+    temperature: 0.0
+
+  - alias: qwen3-235b
+    model_id: qwen/qwen3-235b-a22b
+    display_name: Qwen3-235B-A22B
+    provider: relay
+    max_tokens: 1024
+    temperature: 0.0
+
+  - alias: claude-opus-4-7-cc
+    # Note: provider segment contains a space and capitalisation; the client
+    # forwards the model_id verbatim to the relay (no URL encoding needed
+    # because it is a JSON field, not a URL path).
+    model_id: Claude Code/claude-opus-4-7-cc
+    display_name: Claude Opus 4.7 (CC)
+    provider: relay
+    max_tokens: 1024
+    temperature: 0.0
+
+judge:
+  alias: gpt-4o-judge
+  model_id: openai/gpt-4o
+  display_name: GPT-4o (Judge)
+  provider: judge
+  max_tokens: 800
+  temperature: 0.0
