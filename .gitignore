@@ -1,0 +1,28 @@
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.venv/
+venv/
+env/
+.env
+.env.*
+!.env.example
+
+# Local results artifacts
+results/raw/*.jsonl
+results/scored/*.jsonl
+results/scored/*.csv
+results/reports/*.png
+results/reports/*.md
+results/reports/*.csv
+!results/raw/.gitkeep
+!results/scored/.gitkeep
+!results/reports/.gitkeep
+
+# Jupyter
+.ipynb_checkpoints/
+
+# OS
+.DS_Store
+Thumbs.db

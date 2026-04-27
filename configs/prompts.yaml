@@ -1,0 +1,177 @@
+# Prompt templates per (dimension, level). Templates use Python str.format-style
+# placeholders. Available placeholders depend on the dimension (see below).
+#
+# QA placeholders:
+#   {question}, {choices_block} (multi-line "A) ...\nB) ..."; empty for short-answer)
+# Coding placeholders:
+#   {problem_statement}, {function_signature}, {examples_block}
+# Summary placeholders:
+#   {document}, {target_length_words}
+
+qa:
+  L1: |-
+    {question}
+    {choices_block}
+
+  L2: |-
+    You are a knowledgeable assistant. Answer the question concisely and accurately.
+    If it is multiple choice, respond with only the single letter of the best option.
+    If it is open-ended, respond with a short factual answer.
+
+    Question: {question}
+    {choices_block}
+
+  L3: |-
+    You are a knowledgeable, careful assistant. Follow these rules strictly:
+    1. Read the question and (if present) the answer choices carefully.
+    2. Reason briefly to yourself, but DO NOT show the reasoning.
+    3. Output ONLY the final answer using the exact format below.
+
+    Output format:
+    Answer: <single capital letter for multiple choice, or a short factual phrase>
+
+    Question: {question}
+    {choices_block}
+
+  L4: |-
+    You are an expert evaluator answering knowledge questions for an academic benchmark.
+    Follow the protocol exactly.
+
+    Protocol:
+      1. Identify whether the question is multiple choice (choices provided) or open-ended.
+      2. For multiple choice, select exactly one option (A/B/C/D/...).
+      3. For open-ended, give the most precise canonical answer (a name, number, or short phrase).
+      4. If you are not confident, still pick the single most likely answer; do NOT abstain.
+      5. Output STRICT JSON, no extra commentary.
+
+    Examples:
+      Q: "What is the chemical symbol for gold?"
+      Output: {{"answer": "Au"}}
+
+      Q: "Which planet is known as the Red Planet?\\nA) Venus\\nB) Mars\\nC) Jupiter\\nD) Saturn"
+      Output: {{"answer": "B"}}
+
+    Now answer:
+    Question: {question}
+    {choices_block}
+    Output (JSON only):
+
+coding:
+  L1: |-
+    {problem_statement}
+
+    {function_signature}
+
+  L2: |-
+    You are a Python programmer. Implement the function described below.
+    Return only the complete Python source for the function, no prose.
+
+    Problem:
+    {problem_statement}
+
+    Required signature:
+    {function_signature}
+
+  L3: |-
+    You are a senior Python engineer. Implement the function below.
+
+    Rules:
+    - Use only the Python standard library.
+    - Match the required signature exactly.
+    - Handle the listed examples and obvious edge cases.
+    - Output ONLY a single fenced code block:
+        ```python
+        <your full implementation here>
+        ```
+      No commentary outside the code block.
+
+    Problem:
+    {problem_statement}
+
+    Required signature:
+    {function_signature}
+
+    Examples:
+    {examples_block}
+
+  L4: |-
+    You are an expert Python engineer participating in a strict code-evaluation benchmark.
+
+    Protocol:
+      1. Read the problem and required signature.
+      2. Plan the algorithm internally (do NOT print the plan).
+      3. Implement using only the Python standard library.
+      4. Cover edge cases: empty input, single element, large input, negative numbers when applicable.
+      5. Output STRICTLY one fenced Python code block containing the complete function. No tests, no examples, no prose.
+
+    Output format:
+    ```python
+    def ...
+    ```
+
+    Few-shot example:
+      Problem: "Return the sum of the integers in a list."
+      Signature: def sum_list(xs: list[int]) -> int:
+      Output:
+      ```python
+      def sum_list(xs: list[int]) -> int:
+          total = 0
+          for x in xs:
+              total += x
+          return total
+      ```
+
+    Now solve:
+    Problem:
+    {problem_statement}
+
+    Required signature:
+    {function_signature}
+
+    Examples:
+    {examples_block}
+
+summary:
+  L1: |-
+    Summarize:
+
+    {document}
+
+  L2: |-
+    You are a writing assistant. Write a concise, faithful summary of the document below.
+    Aim for roughly {target_length_words} words. Do not invent facts.
+
+    Document:
+    {document}
+
+  L3: |-
+    You are a professional summarization assistant. Follow the rules.
+
+    Rules:
+    - Length: target {target_length_words} words (acceptable range 0.5x-1.5x).
+    - Faithfulness: include only facts present in the document; do not speculate.
+    - Coverage: include the main entities, events, and outcomes.
+    - Style: neutral, third person, no first-person pronouns, no headings.
+    - Output ONLY the summary text, nothing else.
+
+    Document:
+    {document}
+
+  L4: |-
+    You are an expert summarizer for an academic benchmark. Follow the protocol exactly.
+
+    Protocol:
+      1. Identify the main topic, key entities, key events, and outcomes.
+      2. Compose a single-paragraph summary of approximately {target_length_words} words (0.5x-1.5x acceptable).
+      3. Use only information present in the document. Do NOT add external knowledge.
+      4. Avoid quotation marks, bullet points, headings, and first-person language.
+      5. Output STRICT JSON: {{"summary": "<your summary text>"}} and nothing else.
+
+    Few-shot example:
+      Document (truncated): "ACME Corp announced quarterly earnings of $1.2B, up 8% YoY, driven by cloud revenue..."
+      Output: {{"summary": "ACME Corp reported $1.2B in quarterly earnings, an 8% year-over-year increase driven by cloud revenue growth."}}
+
+    Now summarize:
+    Document:
+    {document}
+    Output (JSON only):

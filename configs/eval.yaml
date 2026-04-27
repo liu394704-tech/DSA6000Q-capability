@@ -1,0 +1,62 @@
+# Top-level evaluation settings.
+
+# Number of items per dimension to evaluate.
+# Smoke runs override this from the CLI (e.g. --limit 3).
+samples_per_dim:
+  qa: 40
+  coding: 40
+  summary: 40
+
+# Prompt levels (declared here, templates live in prompts.yaml).
+prompt_levels: [L1, L2, L3, L4]
+
+# Generation defaults; per-model overrides may live in models.yaml.
+generation:
+  temperature: 0.0
+  top_p: 1.0
+  seed: 20260427
+  request_timeout_s: 120
+  max_retries: 4
+  retry_backoff_s: [2, 4, 8, 16]
+
+# Concurrency: per-model semaphore (the runner also caps global concurrency).
+concurrency:
+  per_model: 4
+  global: 16
+
+# Coding sandbox (per test execution).
+coding_sandbox:
+  cpu_seconds: 5
+  wallclock_seconds: 8
+  memory_mb: 256
+
+# Judge configuration (blind: judge does not see model identity or prompt level).
+judge:
+  temperature: 0.0
+  max_tokens: 800
+  rubric_dimensions:
+    - correctness
+    - faithfulness
+    - completeness
+    - clarity
+    - overall
+  scale: [1, 5]
+
+# Aggregate scoring weights (used when combining objective + judge into a final
+# composite). Each dimension can override.
+composite_weights:
+  qa:
+    objective: 0.6
+    judge: 0.4
+  coding:
+    objective: 0.7
+    judge: 0.3
+  summary:
+    objective: 0.4
+    judge: 0.6
+
+# Output paths (relative to repo root).
+paths:
+  raw_dir: results/raw
+  scored_dir: results/scored
+  reports_dir: results/reports

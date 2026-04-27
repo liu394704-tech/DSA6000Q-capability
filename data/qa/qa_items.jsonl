@@ -1,0 +1,40 @@
+{"id": "qa_001", "type": "mcq", "question": "Which planet in our solar system has the most moons as of 2024?", "choices": ["Jupiter", "Saturn", "Uranus", "Neptune"], "answer": "B", "domain": "astronomy"}
+{"id": "qa_002", "type": "mcq", "question": "In computer science, what does CPU stand for?", "choices": ["Central Processing Unit", "Computer Personal Unit", "Central Program Utility", "Control Processing Unit"], "answer": "A", "domain": "cs"}
+{"id": "qa_003", "type": "mcq", "question": "Which of the following sorting algorithms has the worst-case time complexity of O(n log n)?", "choices": ["Bubble sort", "Quick sort", "Merge sort", "Insertion sort"], "answer": "C", "domain": "cs"}
+{"id": "qa_004", "type": "mcq", "question": "Who developed the theory of general relativity?", "choices": ["Isaac Newton", "Albert Einstein", "Niels Bohr", "Galileo Galilei"], "answer": "B", "domain": "physics"}
+{"id": "qa_005", "type": "mcq", "question": "What is the smallest prime number greater than 50?", "choices": ["51", "53", "55", "57"], "answer": "B", "domain": "math"}
+{"id": "qa_006", "type": "mcq", "question": "Which data structure uses LIFO (Last In, First Out) order?", "choices": ["Queue", "Stack", "Heap", "Linked list"], "answer": "B", "domain": "cs"}
+{"id": "qa_007", "type": "mcq", "question": "Which gas is most abundant in Earth's atmosphere?", "choices": ["Oxygen", "Nitrogen", "Carbon dioxide", "Argon"], "answer": "B", "domain": "chemistry"}
+{"id": "qa_008", "type": "mcq", "question": "Which language is primarily used for statistical computing and graphics?", "choices": ["Java", "R", "Go", "C#"], "answer": "B", "domain": "cs"}
+{"id": "qa_009", "type": "mcq", "question": "Which neural network architecture is the foundation of GPT models?", "choices": ["Convolutional Neural Network", "Recurrent Neural Network", "Transformer", "Restricted Boltzmann Machine"], "answer": "C", "domain": "ml"}
+{"id": "qa_010", "type": "mcq", "question": "What is the integral of 2x with respect to x?", "choices": ["x^2 + C", "2 + C", "x + C", "x^2"], "answer": "A", "domain": "math"}
+{"id": "qa_011", "type": "mcq", "question": "Which protocol is used to securely transmit web traffic?", "choices": ["HTTP", "FTP", "HTTPS", "SMTP"], "answer": "C", "domain": "cs"}
+{"id": "qa_012", "type": "mcq", "question": "Which organ produces insulin in the human body?", "choices": ["Liver", "Pancreas", "Kidney", "Stomach"], "answer": "B", "domain": "biology"}
+{"id": "qa_013", "type": "mcq", "question": "Which of the following best describes overfitting in machine learning?", "choices": ["Model fails to learn the training data", "Model performs well on training data but poorly on unseen data", "Model uses too few features", "Model trained with too high a learning rate"], "answer": "B", "domain": "ml"}
+{"id": "qa_014", "type": "mcq", "question": "Which famous algorithm finds shortest paths in a weighted graph with non-negative edge weights?", "choices": ["Dijkstra's algorithm", "Bellman-Ford algorithm", "Floyd-Warshall algorithm", "Prim's algorithm"], "answer": "A", "domain": "cs"}
+{"id": "qa_015", "type": "mcq", "question": "In SQL, which clause is used to filter the results of a GROUP BY query?", "choices": ["WHERE", "HAVING", "ORDER BY", "LIMIT"], "answer": "B", "domain": "cs"}
+{"id": "qa_016", "type": "mcq", "question": "Which country was the first to land a rover on Mars?", "choices": ["United States", "Soviet Union", "China", "India"], "answer": "B", "domain": "history"}
+{"id": "qa_017", "type": "mcq", "question": "Which loss function is most commonly used for binary classification with neural networks?", "choices": ["Mean Squared Error", "Hinge loss", "Binary cross-entropy", "Kullback-Leibler divergence"], "answer": "C", "domain": "ml"}
+{"id": "qa_018", "type": "mcq", "question": "Who is generally credited as the first computer programmer?", "choices": ["Alan Turing", "Ada Lovelace", "Grace Hopper", "Charles Babbage"], "answer": "B", "domain": "history"}
+{"id": "qa_019", "type": "mcq", "question": "Which of the following is NOT a NoSQL database?", "choices": ["MongoDB", "Cassandra", "PostgreSQL", "Redis"], "answer": "C", "domain": "cs"}
+{"id": "qa_020", "type": "mcq", "question": "What is the time complexity of binary search on a sorted array?", "choices": ["O(1)", "O(log n)", "O(n)", "O(n log n)"], "answer": "B", "domain": "cs"}
+{"id": "qa_021", "type": "short", "question": "What is the chemical symbol for gold?", "answer": "Au", "domain": "chemistry"}
+{"id": "qa_022", "type": "short", "question": "In what year did the first human land on the Moon?", "answer": "1969", "domain": "history"}
+{"id": "qa_023", "type": "short", "question": "What is the capital city of Australia?", "answer": "Canberra", "domain": "geography"}
+{"id": "qa_024", "type": "short", "question": "Who wrote the play 'Hamlet'?", "answer": "William Shakespeare", "domain": "literature"}
+{"id": "qa_025", "type": "short", "question": "What is the square root of 144?", "answer": "12", "domain": "math"}
+{"id": "qa_026", "type": "short", "question": "What is the name of the protocol that translates domain names to IP addresses?", "answer": "DNS", "domain": "cs"}
+{"id": "qa_027", "type": "short", "question": "Which programming language was created by Guido van Rossum?", "answer": "Python", "domain": "cs"}
+{"id": "qa_028", "type": "short", "question": "What is the largest ocean on Earth?", "answer": "Pacific Ocean", "domain": "geography"}
+{"id": "qa_029", "type": "short", "question": "What is the SI unit of electric current?", "answer": "Ampere", "domain": "physics"}
+{"id": "qa_030", "type": "short", "question": "Who painted the Mona Lisa?", "answer": "Leonardo da Vinci", "domain": "art"}
+{"id": "qa_031", "type": "short", "question": "What is the powerhouse of the cell?", "answer": "Mitochondria", "domain": "biology"}
+{"id": "qa_032", "type": "short", "question": "Which company developed the TensorFlow deep learning framework?", "answer": "Google", "domain": "ml"}
+{"id": "qa_033", "type": "short", "question": "How many bits are in a byte?", "answer": "8", "domain": "cs"}
+{"id": "qa_034", "type": "short", "question": "What is the name of the deepest known point in Earth's oceans?", "answer": "Challenger Deep", "domain": "geography"}
+{"id": "qa_035", "type": "short", "question": "Which mathematician is known for the inequality 'a^n + b^n != c^n for n > 2', proven by Andrew Wiles?", "answer": "Pierre de Fermat", "domain": "math"}
+{"id": "qa_036", "type": "short", "question": "What is the name of the algorithm used by Google to rank web pages, based on link analysis?", "answer": "PageRank", "domain": "cs"}
+{"id": "qa_037", "type": "short", "question": "What is the result of 7 factorial (7!)?", "answer": "5040", "domain": "math"}
+{"id": "qa_038", "type": "short", "question": "Which scientist proposed the three laws of motion?", "answer": "Isaac Newton", "domain": "physics"}
+{"id": "qa_039", "type": "short", "question": "What does the acronym 'API' stand for?", "answer": "Application Programming Interface", "domain": "cs"}
+{"id": "qa_040", "type": "short", "question": "What is the name of the hybrid sorting algorithm used by Python's built-in sorted() function?", "answer": "Timsort", "domain": "cs"}
